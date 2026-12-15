@@ -1,6 +1,6 @@
 # LedgerMind frontend
 
-The web app for [LedgerMind](https://github.com/Hassan-Butt4356/LedgerMind), a personal finance tracker: import a bank statement,
+The web app for [LedgerMind](https://github.com/Hassan-Butt4356/ledgermind-backend), a personal finance tracker: import a bank statement,
 see where the money went, review what the categorizer was unsure about, check flagged payments, and read a
 monthly report written by a local model and fact-checked against your own numbers.
 
@@ -35,7 +35,7 @@ Browser ──▶ Next.js (this app) ──▶ FastAPI backend
 
 ## Run it
 
-Needs Node.js 20.9+ and the backend running (see the backend's [RUNNING.md](https://github.com/Hassan-Butt4356/LedgerMind/blob/main/RUNNING.md)).
+Needs Node.js 20.9+ and the backend running (see the backend's [RUNNING.md](https://github.com/Hassan-Butt4356/ledgermind-backend/blob/main/RUNNING.md)).
 
 ```bash
 cp .env.example .env.local        # BACKEND_URL=http://localhost:8000
