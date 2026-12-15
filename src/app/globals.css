@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/* Fintech Precision. Bright green (accent) is for marks and fills; text uses green-text (4.5:1). */
+@theme {
+  --color-primary: #123b32;
+  --color-primary-hover: #1d5246;
+  --color-accent: #16a36a;
+  --color-accent-soft: #ddf3e8;
+  --color-green-text: #0f7a4f;
+  --color-green-deep: #0b5e3d;
+  --color-bg: #f5f8f6;
+  --color-surface: #ffffff;
+  --color-subtle: #f0f5f2;
+  --color-ink: #10241f;
+  --color-ink-2: #33463f;
+  --color-muted: #55675f;
+  --color-line: #dce5e0;
+  --color-line-2: #c9d6d0;
+  --color-line-3: #e6ede9;
+  --color-nav-text: #cfe0d9;
+  --color-high-bg: #fdecea;
+  --color-high: #9f1d12;
+  --color-medium-bg: #fef1e2;
+  --color-medium: #8a3f06;
+  --color-low-bg: #eef1f0;
+  --color-low: #3d4a45;
+  --color-review-bg: #fcebd7;
+  --color-review: #7a3e06;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --radius-control: 10px;
+  --radius-card: 16px;
+}
+
+html {
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* the AI report's small Markdown subset */
+.prose-report h3 { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 0.5rem; color: var(--color-primary); }
+.prose-report p { margin: 0 0 0.9rem; }
+.prose-report ul { margin: 0 0 0.9rem; padding-left: 1.2rem; list-style: disc; }
+.prose-report li { margin: 0.25rem 0; }
