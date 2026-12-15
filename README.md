@@ -1,6 +1,6 @@
 # LedgerMind frontend
 
-The web app for [LedgerMind](../ledgermind-backend), a personal finance tracker: import a bank statement,
+The web app for [LedgerMind](https://github.com/Hassan-Butt4356/LedgerMind), a personal finance tracker: import a bank statement,
 see where the money went, review what the categorizer was unsure about, check flagged payments, and read a
 monthly report written by a local model and fact-checked against your own numbers.
 
@@ -35,7 +35,7 @@ Browser ──▶ Next.js (this app) ──▶ FastAPI backend
 
 ## Run it
 
-Needs Node.js 20.9+ and the backend running (see `../ledgermind-backend/RUNNING.md`).
+Needs Node.js 20.9+ and the backend running (see the backend's [RUNNING.md](https://github.com/Hassan-Butt4356/LedgerMind/blob/main/RUNNING.md)).
 
 ```bash
 cp .env.example .env.local        # BACKEND_URL=http://localhost:8000
@@ -57,7 +57,8 @@ docker build -t ledgermind-frontend .
 docker run -p 3000:3000 -e BACKEND_URL=http://host.docker.internal:8000 ledgermind-frontend
 ```
 
-To run it next to the backend's compose stack, add a service like this to the backend's `docker-compose.yml`:
+To run it next to the backend's compose stack, clone both repositories side by side and add a service like this to the
+backend's `docker-compose.yml`:
 
 ```yaml
   frontend:
