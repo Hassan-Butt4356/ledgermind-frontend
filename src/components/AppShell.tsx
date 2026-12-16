@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 
-import { api, session } from "@/lib/api";
+import { api, session, reloadTo } from "@/lib/api";
 import type { User } from "@/lib/types";
 import { Icon } from "@/components/ui";
+import { NotificationBell } from "@/components/Notifications";
 
 const NAV = [
   { href: "/dashboard", label: "Dashboard", icon: Icon.dashboard },
@@ -25,7 +26,6 @@ export function reviewChanged() {
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
-  const router = useRouter();
   const pathname = usePathname();
   const [user, setUser] = useState<User | null>(null);
   const [review, setReview] = useState<number | null>(null);
@@ -43,7 +43,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   async function logout() {
     await session("logout").catch(() => null);
-    router.replace("/login");
+    reloadTo("/login");
   }
 
   const link = (item: { href: string; label: string; icon: ReactNode; badge?: boolean }) => {
@@ -71,14 +71,23 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col lg:flex-row">
       <nav aria-label="Main" className="flex shrink-0 flex-col gap-1.5 bg-primary px-4 py-5 lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:py-7">
-        <Link href="/dashboard" className="flex items-center gap-2.5 px-3.5 pb-3 text-lg font-semibold text-white lg:pb-6">
-          <span className="text-white">{Icon.logo}</span>LedgerMind
-        </Link>
+        <div className="flex items-center justify-between gap-2 pb-3 lg:pb-6">
+          <Link href="/dashboard" className="flex items-center gap-2.5 px-3.5 text-lg font-semibold text-white">
+            <span className="text-white">{Icon.logo}</span>LedgerMind
+          </Link>
+          <NotificationBell />
+        </div>
         <div className="flex gap-1.5 overflow-x-auto lg:flex-col">
           {NAV.map(link)}
           <div className="hidden px-3.5 pt-4 pb-1 text-[11px] font-semibold tracking-[0.1em] text-[#8fb3a6] lg:block">AI</div>
           {AI_NAV.map(link)}
           {link({ href: "/settings", label: "Settings", icon: Icon.settings })}
+          {user?.is_admin ? (
+            <>
+              <div className="hidden px-3.5 pt-4 pb-1 text-[11px] font-semibold tracking-[0.1em] text-[#8fb3a6] lg:block">ADMIN</div>
+              {link({ href: "/admin", label: "LLM usage", icon: Icon.gauge })}
+            </>
+          ) : null}
         </div>
         <div className="mt-auto hidden flex-col gap-2 border-t border-[#2a5a4e] px-3.5 pt-4 lg:flex">
           <span className="truncate text-sm font-medium text-white" title={user?.email}>{user?.email ?? " "}</span>

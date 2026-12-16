@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 import { reviewChanged } from "@/components/AppShell";
+import { notificationsChanged } from "@/components/Notifications";
 import { Alert, ButtonLink, Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
 import type { ImportJob } from "@/lib/types";
@@ -21,6 +22,7 @@ export function JobProgress({ jobId, onDone }: { jobId: number; onDone?: (job: I
         setJob(j);
         if (j.status === "done" || j.status === "failed") {
           reviewChanged();
+          notificationsChanged();
           onDone?.(j);
           return;
         }

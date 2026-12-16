@@ -91,6 +91,10 @@ a non-root user.
 | `/reports?months=` | Pick one or more months, generate the report, see the facts it was checked against | `/insights`, `/insights/{months}` |
 | `/review` | Confirm or change uncertain categories; re-run the categorizer | `/transactions?needs_review=true`, `/transactions/recategorize` |
 | `/settings` | Account details, change password, log out | `/auth/me`, `/auth/password`, logout |
+| `/admin?days=` | Admins only (the backend's `ADMIN_EMAILS`): LLM calls per day, by task and model, latency, tokens, failures, categorization sources, report fact checks, most active accounts | `/admin/llm` |
+
+Every page has a bell in the sidebar (`/notifications`). It checks every 15 seconds and when a report or import
+finishes, shows a toast for anything new, and opens the report or transactions on click.
 
 Set the backend's `PASSWORD_RESET_URL` to `https://<this app>/reset-password?token={token}` so reset emails
 link here.

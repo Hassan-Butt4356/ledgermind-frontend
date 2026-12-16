@@ -20,15 +20,22 @@ export function detailMessage(detail: FastApiDetail, fallback: string): string {
 
 let redirecting = false;
 
+/**
+ * A full page load, for whenever the session starts or ends: the browser shows its loading state
+ * (the first visit to a page can take seconds in dev), and no page cached for the previous
+ * session survives in the client router.
+ */
+export function reloadTo(path: string): void {
+  window.location.replace(new URL(path, window.location.origin).href);
+}
+
 /** The session is gone (expired, revoked, server restarted): drop the cookie and go to the login page. */
 async function sessionEnded(): Promise<never> {
   if (!redirecting) {
     redirecting = true;
     await fetch("/api/session/logout", { method: "POST" }).catch(() => null);
     const next = encodeURIComponent(window.location.pathname + window.location.search);
-    // a full page load, so every component's state is dropped with the session
-    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-    window.location.assign(`/login?next=${next}&expired=1`);
+    reloadTo(`/login?next=${next}&expired=1`);
   }
   return new Promise<never>(() => {}); // the page is navigating away
 }

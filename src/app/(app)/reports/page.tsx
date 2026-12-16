@@ -4,6 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
 
 import { Markdown } from "@/components/Markdown";
+import { notificationsChanged } from "@/components/Notifications";
 import { Alert, Button, Card, Chip, EmptyState, ButtonLink, Icon, Label, Loading, PageHeader, Spinner } from "@/components/ui";
 import { ApiError, api } from "@/lib/api";
 import { money, monthName } from "@/lib/format";
@@ -60,7 +61,11 @@ function Reports() {
   // while a report is being written, check again every 3 seconds
   useEffect(() => {
     if (!report || (report.status !== "running" && report.status !== "queued")) return;
-    const timer = setTimeout(async () => setReport(await fetchReport(report.month).catch(() => report)), 3000);
+    const timer = setTimeout(async () => {
+      const next = await fetchReport(report.month).catch(() => report);
+      setReport(next);
+      if (next && next.status !== "running" && next.status !== "queued") notificationsChanged();
+    }, 3000);
     return () => clearTimeout(timer);
   }, [report, fetchReport]);
 
@@ -142,7 +147,7 @@ function Reports() {
           <Spinner className="size-9 text-accent" />
           <div className="flex flex-col gap-1">
             <span className="text-[15px] font-semibold">Writing the report…</span>
-            <span className="text-[13px] text-muted">Several months can take a few minutes on a local model. You can leave this page; the report keeps going.</span>
+            <span className="text-[13px] text-muted">Several months can take a few minutes on a local model. You can leave this page: the report keeps going, and the bell lets you know when it is ready.</span>
           </div>
         </Card>
       ) : report.status === "failed" ? (

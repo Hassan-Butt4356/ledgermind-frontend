@@ -137,6 +137,12 @@ export const Icon = {
   settings: (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0116 0" strokeLinecap="round" /></svg>
   ),
+  gauge: (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 18a8 8 0 1116 0" strokeLinecap="round" /><path d="M12 18l4-6" strokeLinecap="round" /></svg>
+  ),
+  bell: (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M6 16V11a6 6 0 1112 0v5l2 2H4z" strokeLinejoin="round" /><path d="M10 21h4" strokeLinecap="round" /></svg>
+  ),
   tick: (
     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true"><path d="M5 12l5 5 9-10" strokeLinecap="round" strokeLinejoin="round" /></svg>
   ),

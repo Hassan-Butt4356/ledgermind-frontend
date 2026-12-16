@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  allowedDevOrigins: ["127.0.0.1"], // dev only: next dev serves its scripts to localhost alone by default
   turbopack: {
     rules: {
       "*.css": {

@@ -1,14 +1,12 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 
 import { Alert, Button, Card, Field, Label, PageHeader, inputClass } from "@/components/ui";
-import { ApiError, api, session } from "@/lib/api";
+import { ApiError, api, session, reloadTo } from "@/lib/api";
 import type { User } from "@/lib/types";
 
 export default function SettingsPage() {
-  const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
   const [current, setCurrent] = useState("");
   const [next, setNext] = useState("");
@@ -43,7 +41,7 @@ export default function SettingsPage() {
 
   async function logout() {
     await session("logout").catch(() => null);
-    router.replace("/login");
+    reloadTo("/login");
   }
 
   return (

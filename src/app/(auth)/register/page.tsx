@@ -1,17 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 
 import { AuthTabs } from "@/components/AuthTabs";
 import { Alert, Button, Field, inputClass } from "@/components/ui";
-import { session } from "@/lib/api";
+import { session, reloadTo } from "@/lib/api";
 
 const MIN_PASSWORD = 8; // the backend's AUTH_MIN_PASSWORD default; the server has the final say
 
 export default function RegisterPage() {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -25,7 +23,7 @@ export default function RegisterPage() {
     setError(null);
     try {
       await session("register", { email, password });
-      router.replace("/import?welcome=1");
+      reloadTo("/import?welcome=1");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not create the account.");
       setBusy(false);

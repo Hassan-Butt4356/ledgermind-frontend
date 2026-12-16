@@ -1,4 +1,4 @@
-export type User = { id: number; email: string; created_at: string };
+export type User = { id: number; email: string; created_at: string; is_admin: boolean };
 
 export type Transaction = {
   id: number;
@@ -78,3 +78,45 @@ export type ImportJob = {
 };
 
 export type Rule = { id: number; pattern: string; category: string; priority: number };
+
+export type CallStats = {
+  key: string;
+  calls: number;
+  ok: number;
+  invalid: number;
+  errors: number;
+  avg_ms: number | null;
+  p95_ms: number | null;
+  prompt_tokens: number;
+  output_tokens: number;
+  tokens_per_s: number | null;
+  items: number;
+};
+
+export type LlmOverview = {
+  days: number;
+  since: string;
+  provider: string;
+  models: Record<string, string>;
+  totals: CallStats;
+  by_model: CallStats[];
+  by_purpose: CallStats[];
+  daily: { date: string; calls: number; failed: number; output_tokens: number }[];
+  recent_failures: { created_at: string; purpose: string; model: string; status: string; error: string | null; latency_ms: number }[];
+  categorization: { total: number; by_source: Record<string, number>; needs_review: number; llm_avg_confidence: number | null; by_model: Record<string, number> };
+  reports: { done: number; validated: number; template: number; failed: number; explanations_ai: number; explanations_template: number };
+  users: { email: string; transactions: number; llm_rows: number; reports: number }[];
+  user_count: number;
+};
+
+export type AppNotification = {
+  id: number;
+  kind: "report_ready" | "report_failed" | "import_done" | "import_failed" | string;
+  title: string;
+  body: string;
+  link: string | null;
+  read: boolean;
+  created_at: string;
+};
+
+export type NotificationList = { unread: number; items: AppNotification[] };

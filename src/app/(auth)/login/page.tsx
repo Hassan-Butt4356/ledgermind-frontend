@@ -1,15 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { Suspense, useState, type FormEvent } from "react";
 
 import { AuthTabs, safeNext } from "@/components/AuthTabs";
 import { Alert, Button, Field, inputClass } from "@/components/ui";
-import { ApiError, session } from "@/lib/api";
+import { ApiError, session, reloadTo } from "@/lib/api";
 
 function LoginForm() {
-  const router = useRouter();
   const params = useSearchParams();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -22,7 +21,7 @@ function LoginForm() {
     setError(null);
     try {
       await session("login", { email, password });
-      router.replace(safeNext(params.get("next")));
+      reloadTo(safeNext(params.get("next")));
     } catch (err) {
       if (err instanceof ApiError && err.status === 429) {
         const minutes = Math.max(1, Math.ceil((err.retryAfter ?? 60) / 60));

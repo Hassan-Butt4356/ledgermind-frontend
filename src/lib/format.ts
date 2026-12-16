@@ -36,3 +36,14 @@ export function sourceLabel(source: string | null, confidence: number | null): s
   if (source === "llm") return confidence != null ? `ai ${confidence.toFixed(2)}` : "ai";
   return "–";
 }
+
+/** "just now", "5 min ago", "3 h ago", "2 d ago", then a date. The backend sends UTC, sometimes without a zone. */
+export function timeAgo(iso: string, now = Date.now()): string {
+  const t = new Date(/[zZ]|[+-]\d\d:\d\d$/.test(iso) ? iso : `${iso}Z`).getTime();
+  const min = Math.floor((now - t) / 60000);
+  if (min < 1) return "just now";
+  if (min < 60) return `${min} min ago`;
+  if (min < 24 * 60) return `${Math.floor(min / 60)} h ago`;
+  if (min < 7 * 24 * 60) return `${Math.floor(min / 1440)} d ago`;
+  return new Date(t).toLocaleDateString();
+}
