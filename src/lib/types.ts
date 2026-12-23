@@ -120,3 +120,24 @@ export type AppNotification = {
 };
 
 export type NotificationList = { unread: number; items: AppNotification[] };
+
+export type AskResult = {
+  question: string;
+  sql: string | null;
+  columns: string[];
+  rows: (string | number | null)[][];
+  truncated: boolean;
+  model: string;
+  attempts: number;
+  error: string | null;
+};
+
+export type SchemaSqlResult = {
+  question: string;
+  sql: string | null;
+  tables_sql: string | null;
+  checked: boolean;
+  model: string;
+  attempts: number;
+  error: string | null;
+};

@@ -89,6 +89,7 @@ a non-root user.
 | `/transactions` | Filter by month, category and review status; change a category inline; add a rule | `/transactions`, `PATCH /transactions/{id}`, `/categories`, `/rules` |
 | `/import` | Upload a CSV, check the detected columns, follow the categorization progress | `/imports/preview`, `/imports`, `/imports/{id}` |
 | `/reports?months=` | Pick one or more months, generate the report, see the facts it was checked against | `/insights`, `/insights/{months}` |
+| `/ask` | Two tabs. *My transactions*: ask in plain words, see the answer (a number or a table) and the SQL behind it. *Any database*: describe your own tables in words and get SQL back, checked against those tables | `POST /ask`, `POST /ask/sql` |
 | `/review` | Confirm or change uncertain categories; re-run the categorizer | `/transactions?needs_review=true`, `/transactions/recategorize` |
 | `/settings` | Account details, change password, log out | `/auth/me`, `/auth/password`, logout |
 | `/admin?days=` | Admins only (the backend's `ADMIN_EMAILS`): LLM calls per day, by task and model, latency, tokens, failures, categorization sources, report fact checks, most active accounts | `/admin/llm` |

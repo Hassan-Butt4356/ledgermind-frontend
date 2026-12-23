@@ -14,6 +14,8 @@ const PURPOSE: Record<string, string> = {
   categorize: "Categorize transactions",
   explain: "Explain flagged payments",
   report: "Write reports",
+  sql: "Ask your data (text-to-SQL)",
+  sql_schema: "SQL for any database",
   embed: "Embeddings (similar merchants)",
   other: "Other",
 };

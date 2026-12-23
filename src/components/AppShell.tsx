@@ -16,6 +16,7 @@ const NAV = [
 ];
 const AI_NAV = [
   { href: "/reports", label: "Reports", icon: Icon.sparkle },
+  { href: "/ask", label: "Ask your data", icon: Icon.chat },
   { href: "/review", label: "Review queue", icon: Icon.check, badge: true },
 ];
 
